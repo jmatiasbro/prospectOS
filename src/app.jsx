@@ -35,13 +35,13 @@ const SEED_PLANTILLAS = [
   {
     id: "p1", nombre: "Apertura directa nicho fitness", proyecto: "agencia", nicho: "Fitness",
     texto: "Hola [nombre], vi tu contenido sobre [tema] y me pareció muy bueno. Trabajamos con marcas del sector y me gustaría contarte algo breve.",
-    apertura: "Hola [nombre], vi tu contenido", cierre: "¿Tenés 5 minutos esta semana?", emoji: "
+    apertura: "Hola [nombre], vi tu contenido", cierre: "¿Tenés 5 minutos esta semana?", emoji: "💪",
     fecha_ultimo_uso: null, veces_usada: 0,
   },
   {
     id: "p2", nombre: "Apertura carpintería problema", proyecto: "consultora", nicho: "Carpintería",
     texto: "Hola [nombre]! Vi el trabajo de [negocio] y me parece increíble la calidad. ¿Están llegando suficientes clientes por Instagram?",
-    apertura: "Hola [nombre]! Vi el trabajo de", cierre: "Te cuento en 2 minutos cómo lo resolvimos con otras carpinterías.", emoji: "
+    apertura: "Hola [nombre]! Vi el trabajo de", cierre: "Te cuento en 2 minutos cómo lo resolvimos con otras carpinterías.", emoji: "🔨",
     fecha_ultimo_uso: null, veces_usada: 0,
   },
 ];
@@ -308,7 +308,7 @@ const RutinaDiaria = ({ tareas, setTareas }) => {
       {/* Bloques */}
       {bloques.map(bloque => {
         const items = tareas.filter(t => t.bloque === bloque);
-        const bloqueLabel = { "06:00–07:00": " Bloque temprano", "08:00–17:00": " Agencia", "18:00–20:00": "
+        const bloqueLabel = { "06:00–07:00": " Bloque temprano", "08:00–17:00": " Agencia", "18:00–20:00": " Gimnasio / Descanso", "21:00–00:00": " Consultora / Clips" };
         return (
           <div key={bloque} className="bg-white/3 border border-white/10 rounded-xl overflow-hidden">
             <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
@@ -524,9 +524,8 @@ const LeadsAgencia = ({ leads, setLeads }) => {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-white text-sm">{l.nombre || "Sin nombre"}</span>
                   <span className="text-slate-500 text-xs">{l.usuario_ig}</span>
-                  {l.nivel_interes === "alto" && <span className="text-xs text-amber-400">
+                  {l.nivel_interes === "alto" && <span className="text-xs text-amber-400">🔥 Hot</span>}
                 </div>
- Hot</span>}
                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                   <Badge text={l.estado} cls={estadoColorA(l.estado)} />
                   {l.nicho && <span className="text-xs text-slate-500">{l.nicho}</span>}
@@ -535,7 +534,7 @@ const LeadsAgencia = ({ leads, setLeads }) => {
               </div>
               {l.proximo_seguimiento && (
                 <div className="text-right flex-shrink-0">
-                  <div className={`text-xs font-medium ${l.proximo_seguimiento <= hoy() ? "text-red-400" : "text-slate-400"}`}>{l.proximo_seguimiento <= hoy() ? "
+                  <div className={`text-xs font-medium ${l.proximo_seguimiento <= hoy() ? "text-red-400" : "text-slate-400"}`}>{l.proximo_seguimiento <= hoy() ? "Vencido" : "Pendiente"}</div>
                 </div>
               )}
             </div>
@@ -560,7 +559,7 @@ const LeadsAgencia = ({ leads, setLeads }) => {
             </div>
             {detalle.ultimo_mensaje && <div className="bg-white/3 rounded-lg p-3"><div className="text-xs text-slate-500 mb-1">Último mensaje</div><div className="text-sm text-slate-300">{detalle.ultimo_mensaje}</div></div>}
             {detalle.notas && <div className="bg-white/3 rounded-lg p-3"><div className="text-xs text-slate-500 mb-1">Notas</div><div className="text-sm text-slate-300">{detalle.notas}</div></div>}
-            {detalle.link_perfil && <a href={detalle.link_perfil} target="_blank" rel="noreferrer" className="text-indigo-400 text-sm hover:underline">
+            {detalle.link_perfil && <a href={detalle.link_perfil} target="_blank" rel="noreferrer" className="text-indigo-400 text-sm hover:underline">Ver perfil</a>}
             <div className="flex gap-2 pt-2">
               <Btn variant="ghost" cls="flex-1 justify-center" onClick={() => { setEditId(detalle.id); setDetalle(null); setModal(true); }}><Icon name="edit" size={14} />Editar</Btn>
               <Btn variant="danger" cls="flex-1 justify-center" onClick={() => deleteLead(detalle.id)}><Icon name="trash" size={14} />Eliminar</Btn>
@@ -656,7 +655,7 @@ const LeadsConsultora = ({ leads, setLeads }) => {
               </div>
               <div className="flex-shrink-0 text-right">
                 {l.ticket_estimado && <div className="text-xs text-emerald-400 font-medium">{l.ticket_estimado}</div>}
-                {l.proximo_seguimiento && <div className={`text-xs mt-1 ${l.proximo_seguimiento <= hoy() ? "text-red-400" : "text-slate-500"}`}>{l.proximo_seguimiento <= hoy() ? "
+                {l.proximo_seguimiento && <div className={`text-xs mt-1 ${l.proximo_seguimiento <= hoy() ? "text-red-400" : "text-slate-500"}`}>{l.proximo_seguimiento <= hoy() ? "Vencido" : "Pendiente"}</div>}
               </div>
             </div>
           </div>
@@ -678,7 +677,7 @@ const LeadsConsultora = ({ leads, setLeads }) => {
             </div>
             {detalle.problema_detectado && <div className="bg-white/3 rounded-lg p-3"><div className="text-xs text-slate-500 mb-1">Problema detectado</div><div className="text-sm text-slate-300">{detalle.problema_detectado}</div></div>}
             {detalle.notas && <div className="bg-white/3 rounded-lg p-3"><div className="text-xs text-slate-500 mb-1">Notas</div><div className="text-sm text-slate-300">{detalle.notas}</div></div>}
-            {detalle.link_perfil && <a href={detalle.link_perfil} target="_blank" rel="noreferrer" className="text-emerald-400 text-sm hover:underline">
+            {detalle.link_perfil && <a href={detalle.link_perfil} target="_blank" rel="noreferrer" className="text-emerald-400 text-sm hover:underline">Ver perfil</a>}
             <div className="flex gap-2 pt-2">
               <Btn variant="ghost" cls="flex-1 justify-center" onClick={() => { setEditId(detalle.id); setDetalle(null); setModal(true); }}><Icon name="edit" size={14} />Editar</Btn>
               <Btn variant="danger" cls="flex-1 justify-center" onClick={() => deleteLead(detalle.id)}><Icon name="trash" size={14} />Eliminar</Btn>
@@ -764,8 +763,8 @@ const RitmoSeguro = ({ mensajes, setMensajes, plantillas }) => {
       </div>
       {/* Selector proyecto */}
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setProyecto("agencia")} className={`py-3 rounded-xl border text-sm font-semibold transition-all ${proyecto === "agencia" ? "bg-indigo-600/30 border-indigo-500/50 text-indigo-300" : "bg-white/3 border-white/10 text-slate-400"}`}>
-        <button onClick={() => setProyecto("consultora")} className={`py-3 rounded-xl border text-sm font-semibold transition-all ${proyecto === "consultora" ? "bg-emerald-600/30 border-emerald-500/50 text-emerald-300" : "bg-white/3 border-white/10 text-slate-400"}`}>
+        <button onClick={() => setProyecto("agencia")} className={`py-3 rounded-xl border text-sm font-semibold transition-all ${proyecto === "agencia" ? "bg-indigo-600/30 border-indigo-500/50 text-indigo-300" : "bg-white/3 border-white/10 text-slate-400"}`}>Agencia</button>
+        <button onClick={() => setProyecto("consultora")} className={`py-3 rounded-xl border text-sm font-semibold transition-all ${proyecto === "consultora" ? "bg-emerald-600/30 border-emerald-500/50 text-emerald-300" : "bg-white/3 border-white/10 text-slate-400"}`}>Consultora</button>
       </div>
       {/* Stats en tiempo real */}
       <div className="grid grid-cols-3 gap-3">
@@ -783,10 +782,9 @@ const RitmoSeguro = ({ mensajes, setMensajes, plantillas }) => {
           <div className="text-xs text-slate-400 mt-1">Última hora</div>
         </div>
       </div>
- Antes de enviar, hacé esto:</h3>
       {/* Checklist interacción manual */}
       <div className="bg-white/3 border border-white/10 rounded-xl p-4">
-        <h3 className="text-sm font-semibold text-white mb-3">
+        <h3 className="text-sm font-semibold text-white mb-3">Antes de enviar, hacé esto:</h3>
         <div className="space-y-2 text-sm text-slate-400">
           {["Ver el perfil del prospecto","Leer su bio","Mirar sus últimos posts","Dar like genuino si corresponde","Personalizar la apertura del mensaje"].map((item, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -802,11 +800,11 @@ const RitmoSeguro = ({ mensajes, setMensajes, plantillas }) => {
         <Field label="Plantilla usada (opcional)">
           <select className={selectCls} value={plantillaId} onChange={e => setPlantillaId(e.target.value)}>
             <option value="">Sin plantilla</option>
-            {plantillas.filter(p => p.proyecto === proyecto).map(p => <option key={p.id} value={p.id}>{p.nombre} (
+            {plantillas.filter(p => p.proyecto === proyecto).map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
           </select>
         </Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Emoji usado"><input className={inputCls} value={emoji} onChange={e => setEmoji(e.target.value)} placeholder="
+          <Field label="Emoji usado"><input className={inputCls} value={emoji} onChange={e => setEmoji(e.target.value)} placeholder="🚀" /></Field>
           <Field label="Cierre usado"><input className={inputCls} value={cierre} onChange={e => setCierre(e.target.value)} placeholder="¿Hablamos?" /></Field>
         </div>
         <Field label="Notas rápidas (opcional)"><input className={inputCls} value={notas} onChange={e => setNotas(e.target.value)} placeholder="Perfil interesante, venta de muebles..." /></Field>
@@ -906,15 +904,9 @@ const Plantillas = ({ plantillas, setPlantillas }) => {
             <div className="flex items-center gap-4 mt-2 text-xs text-slate-500">
               <span>Apertura: <span className="text-slate-400">{p.apertura || "—"}</span></span>
               <span>Cierre: <span className="text-slate-400">{p.cierre || "—"}</span></span>
-              <span className={`ml-auto font-medium ${p.veces_usada >= 8 ? "text-amber-400" : "text-slate-500"}`}>
-            <p className="text-sm text-slate-300 bg-white/3 rounded-lg p-3 italic">"{p.texto}"</p>
-            <div className="flex items-center gap-4 mt-2 text-xs text-slate-500">
-              <span>Apertura: <span className="text-slate-400">{p.apertura || "—"}</span></span>
-              <span>Cierre: <span className="text-slate-400">{p.cierre || "—"}</span></span>
-              <span className={`ml-auto font-medium ${p.veces_usada >= 8 ? "text-amber-400" : "text-slate-500"}`}>
+              <span className={`ml-auto font-medium ${p.veces_usada >= 8 ? "text-amber-400" : "text-slate-500"}`}>Usada {p.veces_usada} veces</span>
             </div>
- Muchos usos — considerá crear una variante</p>}
-            {p.veces_usada >= 8 && <p className="text-xs text-amber-400 mt-1">
+            {p.veces_usada >= 8 && <p className="text-xs text-amber-400 mt-1">Muchos usos — considerá crear una variante</p>}
           </div>
         ))}
       </div>
@@ -931,7 +923,7 @@ const Plantillas = ({ plantillas, setPlantillas }) => {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Nicho"><input className={inputCls} value={form.nicho} onChange={set("nicho")} placeholder="Fitness, Carpintería..." /></Field>
-            <Field label="Emoji"><input className={inputCls} value={form.emoji} onChange={set("emoji")} placeholder="
+            <Field label="Emoji"><input className={inputCls} value={form.emoji} onChange={set("emoji")} placeholder="👋" /></Field>
           </div>
           <Field label="Texto del mensaje"><textarea className={textareaCls} rows={4} value={form.texto} onChange={set("texto")} placeholder="Hola [nombre], vi tu contenido..." /></Field>
           <Field label="Variante de apertura"><input className={inputCls} value={form.apertura} onChange={set("apertura")} placeholder="Hola [nombre]! Vi que..." /></Field>
@@ -992,7 +984,7 @@ const Seguimientos = ({ leadsA, leadsC, setLeadsA, setLeadsC }) => {
         ))}
       </div>
       <div className="space-y-3">
-        {filtered.length === 0 && <p className="text-center text-slate-500 py-10 text-sm">Sin seguimientos en este filtro. 
+        {filtered.length === 0 && <p className="text-center text-slate-500 py-10 text-sm">Sin seguimientos en este filtro.</p>}
         {filtered.map(l => (
           <div key={l.id} className={`bg-white/3 border rounded-xl p-4 ${l.proximo_seguimiento < todayStr ? "border-red-500/30" : l.proyecto === "agencia" ? "border-indigo-500/20" : "border-emerald-500/20"}`}>
             <div className="flex items-start justify-between gap-2">
@@ -1004,7 +996,7 @@ const Seguimientos = ({ leadsA, leadsC, setLeadsA, setLeadsC }) => {
                 </div>
                 <div className="mt-1 flex items-center gap-2 flex-wrap">
                   <Badge text={l.estado} cls={l.proyecto === "agencia" ? estadoColorA(l.estado) : estadoColorC(l.estado)} />
-                  {(l.nivel_interes === "alto" || l.calidad_lead === "alta") && <span className="text-amber-400 text-xs">
+                  {(l.nivel_interes === "alto" || l.calidad_lead === "alta") && <span className="text-amber-400 text-xs">🔥 Hot</span>}
                 </div>
                 {l.ultimo_mensaje && <p className="text-xs text-slate-500 mt-2 line-clamp-2">Último: {l.ultimo_mensaje}</p>}
               </div>
